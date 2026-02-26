@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Pantun Kelompok</title>
+    <!-- Menggunakan font Google untuk tampilan profesional -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #5d4037;
+            --secondary: #b8860b;
+            --bg: #fdf5e6;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #222;
+            color: #3e2723;
+            margin: 0;
+            overflow: hidden; /* Mencegah scrollbar di mode presentasi */
+        }
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            display: none; /* Disembunyikan secara default */
+            padding: 5%;
+            background-color: var(--bg);
+            position: relative;
+            box-sizing: border-box;
+        }
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+        /* Ornamen Batik Sederhana */
+        .slide::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/batik-thin.png');
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        .header {
+            border-bottom: 3px solid var(--secondary);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        h1, h2 {
+            font-family: 'Crimson Pro', serif;
+            color: var(--primary);
+        }
+        .pantun-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 8px solid var(--secondary);
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            margin: 1rem 0;
+        }
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            opacity: 0.8;
+        }
+        .btn:hover { opacity: 1; }
+        .page-num {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol Navigasi -->
+    <div class="controls">
+        <button class="btn" onclick="prevSlide()">← Prev</button>
+        <button class="btn" onclick="nextSlide()">Next →</button>
+    </div>
+    <div class="page-num" id="pageNum">1 / 10</div>
+
+    <!-- Slide 1: Judul -->
+    <div class="slide active" id="s1" style="justify-content: center; text-align: center;">
+        <h1 class="text-7xl mb-4">Eksplorasi Pantun</h1>
+        <p class="text-2xl text-amber-700 tracking-widest uppercase mb-12">Warisan Sastra & Kecerdasan Berbahasa</p>
+        <div class="grid grid-cols-2 gap-4 text-sm font-bold opacity-75 max-w-xl mx-auto">
+            <span>Lavelya Bintang</span>
+            <span>Denata Ayu</span>
+            <span>Chatara Resti</span>
+            <span>Sofiya Ayu</span>
+            <span>Ananta Adi</span>
+            <span>Yohaness</span>
+        </div>
+    </div>
+
+    <!-- Slide 2: Pengertian Mendalam -->
+    <div class="slide" id="s2">
+        <div class="header">
+            <h2 class="text-5xl">01. Pengertian Mendalam</h2>
+            <span class="text-amber-700 font-bold">LAVELYA BINTANG</span>
+        </div>
+        <div class="grid grid-cols-2 gap-12 items-center flex-1">
+            <div class="text-xl space-y-6">
+                <p>Secara etimologi, <strong>"Pantun"</strong> berasal dari bahasa Minangkabau <i>patuntun</i> yang berarti penuntun.</p>
+                <p>Ini mencerminkan fungsi pantun sebagai penuntun alur berpikir dan penuntun budi pekerti dalam masyarakat Nusantara.</p>
+                <p>Pantun adalah bentuk puisi lama yang mengutamakan <strong>kesantunan</strong>. Pesan serius disampaikan melalui sampiran yang indah agar tidak menyinggung perasaan pendengar.</p>
+            </div>
+            <div class="bg-amber-100 p-8 rounded-2xl border-2 border-amber-200">
+                <h3 class="text-2xl mb-4 font-bold">Filosofi Pantun:</h3>
+                <p class="italic text-lg">"Berpikir sebelum berucap, menimbang rima sebelum berkata."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Tujuan -->
+    <div class="slide" id="s3">
+        <div class="header">
+            <h2 class="text-5xl">02. Tujuan Pantun</h2>
+            <span class="text-amber-700 font-bold">DENATA AYU</span>
+        </div>
+        <div class="grid grid-cols-3 gap-6 mt-12">
+            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-amber-600">
+                <h3 class="text-xl font-bold mb-3">Fungsi Sosial</h3>
+                <p>Sebagai alat komunikasi dan perekat pergaulan agar suasana menjadi lebih akrab dan hangat.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-amber-600">
+                <h3 class="text-xl font-bold mb-3">Fungsi Didaktik</h3>
+                <p>Media pendidikan untuk menyampaikan pesan moral, nasihat, dan nilai agama secara tidak menggurui.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-amber-600">
+                <h3 class="text-xl font-bold mb-3">Fungsi Estetik</h3>
+                <p>Melatih kreativitas dan kecepatan berpikir dalam memainkan kata serta rima bahasa.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Struktur Fisik -->
+    <div class="slide" id="s4">
+        <div class="header">
+            <h2 class="text-5xl">03. Struktur Pantun</h2>
+            <span class="text-amber-700 font-bold">CHATARA RESTI</span>
+        </div>
+        <div class="flex-1 flex flex-col justify-center">
+            <div class="grid grid-cols-2 gap-8">
+                <ul class="space-y-4 text-2xl">
+                    <li>• Satu bait terdiri dari <strong>4 baris</strong>.</li>
+                    <li>• Baris 1-2: <strong>Sampiran</strong> (pengantar).</li>
+                    <li>• Baris 3-4: <strong>Isi</strong> (maksud utama).</li>
+                    <li>• Memiliki rima silang <strong>$a-b-a-b$</strong>.</li>
+                </ul>
+                <div class="bg-white p-6 rounded-xl border-dashed border-2 border-amber-400">
+                    <h3 class="text-xl font-bold mb-4">Aturan Suku Kata</h3>
+                    <p class="text-4xl text-amber-800 font-serif">8 - 12 Suku Kata</p>
+                    <p class="mt-4 text-gray-600">Jumlah ini menjaga ritme dan nafas saat pantun dibacakan atau dilisankan.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Kaidah Kebahasaan -->
+    <div class="slide" id="s5">
+        <div class="header">
+            <h2 class="text-5xl">04. Kaidah Kebahasaan</h2>
+            <span class="text-amber-700 font-bold">SOFIYA AYU</span>
+        </div>
+        <div class="grid grid-cols-2 gap-10 mt-10">
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-bold text-amber-800">1. Diksi (Pilihan Kata)</h3>
+                    <p>Penggunaan kata yang puitis dan harmonis dengan rima akhir.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-amber-800">2. Bahasa Kiasan</h3>
+                    <p>Sering menggunakan perumpamaan (majas) untuk memperhalus maksud.</p>
+                </div>
+            </div>
+            <div class="space-y-6">
+                <div>
+                    <h3 class="font-bold text-amber-800">3. Imaji (Pencitraan)</h3>
+                    <p>Kata-kata yang membangkitkan panca indra (visual/suasana).</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-amber-800">4. Koherensi</h3>
+                    <p>Meskipun sampiran dan isi tampak berbeda topik, keduanya dihubungkan oleh keselarasan bunyi.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Jenis & Contoh 1 (Nasihat & Agama) -->
+    <div class="slide" id="s6">
+        <div class="header">
+            <h2 class="text-5xl">05. Jenis & Contoh Pantun (I)</h2>
+            <span class="text-amber-700 font-bold">ANANTA ADI</span>
+        </div>
+        <div class="grid grid-cols-2 gap-8 mt-4">
+            <div>
+                <span class="bg-amber-800 text-white px-3 py-1 rounded-full text-sm">PANTUN NASIHAT</span>
+                <div class="pantun-card">
+                    Kayu jati dibuat bangku,<br>
+                    Tempat duduk di bawah pohon.<br>
+                    Tuntutlah ilmu di waktu mudamu,<br>
+                    Agar tak menyesal di masa tua.
+                </div>
+            </div>
+            <div>
+                <span class="bg-amber-800 text-white px-3 py-1 rounded-full text-sm">PANTUN AGAMA</span>
+                <div class="pantun-card">
+                    Banyak bulan perkara bulan,<br>
+                    Tidak semulia bulan puasa.<br>
+                    Banyak tuhan perkara tuhan,<br>
+                    Tidak semulia Tuhan Yang Esa.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Jenis & Contoh 2 (Teka-teki & Jenaka) -->
+    <div class="slide" id="s7">
+        <div class="header">
+            <h2 class="text-5xl">06. Jenis & Contoh Pantun (II)</h2>
+            <span class="text-amber-700 font-bold">ANANTA ADI</span>
+        </div>
+        <div class="grid grid-cols-2 gap-8 mt-4">
+            <div>
+                <span class="bg-amber-800 text-white px-3 py-1 rounded-full text-sm">PANTUN TEKA-TEKI</span>
+                <div class="pantun-card">
+                    Ada sebiji roda tiga,<br>
+                    Berputar-putar di atas meja.<br>
+                    Kalau tuan bijak laksana,<br>
+                    Binatang apa tanduk di hidung?
+                </div>
+                <p class="text-sm italic text-gray-500">* Jawaban: Badak</p>
+            </div>
+            <div>
+                <span class="bg-amber-800 text-white px-3 py-1 rounded-full text-sm">PANTUN JENAKA</span>
+                <div class="pantun-card">
+                    Duduk manis di atas bangku,<br>
+                    Melihat kucing sedang menari.<br>
+                    Betapa lucu melihat adikku,<br>
+                    Mengejar bayangan sampai lari.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Jenis & Contoh 3 (Perumpamaan) -->
+    <div class="slide" id="s8">
+        <div class="header">
+            <h2 class="text-5xl">07. Jenis & Contoh Pantun (III)</h2>
+            <span class="text-amber-700 font-bold">ANANTA ADI</span>
+        </div>
+        <div class="max-w-2xl mx-auto mt-10">
+            <span class="bg-amber-800 text-white px-3 py-1 rounded-full text-sm">PANTUN PERUMPAMAAN</span>
+            <div class="pantun-card text-center">
+                Berburu ke padang datar,<br>
+                Mendapat rusa belang kaki.<br>
+                Berguru kepalang ajar,<br>
+                Bagai bunga kembang tak jadi.
+            </div>
+            <p class="mt-6 text-center text-gray-600">Makna: Jika belajar tidak sungguh-sungguh, maka ilmu yang didapat tidak akan berguna dengan sempurna.</p>
+        </div>
+    </div>
+
+    <!-- Slide 9: Karya Kelompok -->
+    <div class="slide" id="s9" style="background-color: var(--primary); color: white;">
+        <div class="header" style="border-color: white;">
+            <h2 class="text-5xl" style="color: white;">08. Karya Orisinal Kelompok</h2>
+            <span class="text-amber-200 font-bold">YOHANESS & TIM</span>
+        </div>
+        <div class="flex-1 flex flex-col justify-center items-center text-center">
+            <div class="pantun-card" style="background: rgba(255,255,255,0.1); color: white; border-color: var(--secondary); max-width: 700px;">
+                Ke sekolah membawa tas,<br>
+                Isinya buku dan juga pena.<br>
+                Belajar pantun dengan tuntas,<br>
+                Agar budaya kita tetap terjaga.
+            </div>
+            <p class="mt-12 text-amber-200 text-xl tracking-widest uppercase">Kebanggaan Kelompok</p>
+        </div>
+    </div>
+
+    <!-- Slide 10: Penutup -->
+    <div class="slide" id="s10" style="justify-content: center; text-align: center;">
+        <h2 class="text-7xl mb-8">Terima Kasih</h2>
+        <p class="text-2xl mb-12">Semoga bermanfaat dan menambah wawasan kita semua.</p>
+        <div class="pantun-card mx-auto" style="max-width: 600px; font-size: 1.2rem;">
+            Membeli kain di Pasar Minggu,<br>
+            Kain dijahit menjadi baju.<br>
+            Terima kasih sudah menunggu,<br>
+            Semoga ilmu bertambah selalu.
+        </div>
+        <p class="mt-12 text-amber-700 font-bold">SESI TANYA JAWAB (Q&A)</p>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function showSlide(n) {
+            // Sembunyikan semua slide
+            for (let i = 1; i <= totalSlides; i++) {
+                const s = document.getElementById('s' + i);
+                if(s) s.classList.remove('active');
+            }
+            // Tampilkan slide target
+            const target = document.getElementById('s' + n);
+            if(target) target.classList.add('active');
+            // Update nomor halaman
+            const pNum = document.getElementById('pageNum');
+            if(pNum) pNum.innerText = n + ' / ' + totalSlides;
+            currentSlide = n;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // Navigasi Keyboard
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "ArrowRight" || event.key === " ") {
+                nextSlide();
+            } else if (event.key === "ArrowLeft") {
+                prevSlide();
+            }
+        });
+
+        // Navigasi Klik (Klik di sisi kanan/kiri untuk pindah)
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName !== 'BUTTON') {
+                if (e.clientX > window.innerWidth / 2) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
